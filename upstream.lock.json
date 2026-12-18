@@ -1,0 +1,28 @@
+{
+  "schema": "freemouse.upstream/1",
+  "deskdive": {
+    "repo": "https://github.com/lymvista/DeskDive.git",
+    "commit": "75aff0b9a1c6b59b391aae12839881ed974a10f8",
+    "license": "MIT OR Apache-2.0",
+    "use": "MCP stdio, Win32 capture/input, native direct motor, session safety"
+  },
+  "cdcabi": {
+    "repo": "https://github.com/xulytiengviet/CDCABI.git",
+    "commit": "bf98704ac436be91fb0a480ce205486d954d99d5",
+    "interface": 512,
+    "required_capabilities": 28,
+    "license": "Chưa chốt quyền phân phối; chỉ biên dịch cục bộ có phép",
+    "use": "B27, CRT108, T5 packed matvec"
+  },
+  "bitnet": {
+    "repo": "https://github.com/microsoft/BitNet.git",
+    "commit": "0b341e582afbf9e1011f24744b554c96a3477eb5",
+    "license": "MIT (mã nguồn; mô hình có giấy phép riêng)",
+    "model_repo": "https://huggingface.co/microsoft/bitnet-b1.58-2B-4T-gguf",
+    "model_revision": "29f884c2aefd035cd498fa0750b7781e6f269032",
+    "model_file": "ggml-model-i2_s.gguf",
+    "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162"
+  },
+  "vicore": {"repo":"https://github.com/xulytiengviet/vicore","commit":"4d92cb3900cba771e18877ff030d97836b1f123b"},
+  "tinykk": {"repo":"https://github.com/xulytiengviet/TinyKk","commit":"3df024c30e4add54f5aefddae32d14ef8875352a"}
+}

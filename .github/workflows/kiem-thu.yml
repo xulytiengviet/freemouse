@@ -1,0 +1,39 @@
+name: Kiểm thử FreeMouse
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm tra lõi CDCABI đã ghim
+        run: |
+          git clone --no-checkout https://github.com/xulytiengviet/CDCABI.git "$RUNNER_TEMP/cdcabi"
+          git -C "$RUNNER_TEMP/cdcabi" checkout --detach bf98704ac436be91fb0a480ce205486d954d99d5
+          cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release -DCDCABI_ROOT="$RUNNER_TEMP/cdcabi"
+          cmake --build build/native --parallel
+          ctest --test-dir build/native --output-on-failure
+          build/native/test_gate
+  windows-x64:
+    runs-on: windows-2022
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Chuẩn bị Rust
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup override set stable
+          rustup target add x86_64-pc-windows-msvc
+      - name: Biên dịch và tự kiểm tra
+        shell: pwsh
+        run: ./scripts/build-windows.ps1 -LocalRights
+      # Không tải lên DLL/EXE có CDCABI khi quyền phân phối chưa chốt.
