@@ -1,7 +1,11 @@
 #pragma once
 #include <stdint.h>
 #if defined(_WIN32)
-# define FM_API __declspec(dllexport)
+# ifdef FM_BUILD
+#  define FM_API __declspec(dllexport)
+# else
+#  define FM_API __declspec(dllimport)
+# endif
 #else
 # define FM_API __attribute__((visibility("default")))
 #endif

@@ -4,6 +4,7 @@ if(NOT EXISTS "${CDCABI_ROOT}/include/cdcabi.h" OR NOT EXISTS "${CDCABI_ROOT}/sr
   message(FATAL_ERROR "Cần mã nguồn CDCABI được phép sử dụng; đặt CDCABI_ROOT.")
 endif()
 add_library(freemouse_native SHARED fm_gate.cpp "${CDCABI_ROOT}/src/cdcabi.c")
+target_compile_definitions(freemouse_native PRIVATE FM_BUILD)
 target_include_directories(freemouse_native PRIVATE "${CDCABI_ROOT}/include")
 set_target_properties(freemouse_native PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED YES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES)
 if(MSVC)
